@@ -1,6 +1,6 @@
-# Собирает MugLauncher.apk. Положи этот файл в .github/workflows/build.yml,
+# Собирает BlissLauncher.apk. Положи этот файл в .github/workflows/build.yml,
 # а mug-overlay.zip в корень репозитория.
-name: MugLauncher APK
+name: BlissLauncher APK
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
           path: amethyst
           submodules: recursive
 
-      - name: Накладываю MugLauncher
+      - name: Накладываю BlissLauncher
         run: |
           unzip -o mug-overlay.zip -d kit
           python3 kit/apply.py amethyst kit/overlay
@@ -69,10 +69,10 @@ jobs:
         run: |
           bash scripts/languagelist_updater.sh
           gradle :app_pojavlauncher:assembleDebug
-          cp app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk ../MugLauncher.apk
+          cp app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk ../BlissLauncher.apk
 
       - name: Готовый APK
         uses: actions/upload-artifact@v4
         with:
-          name: MugLauncher
-          path: MugLauncher.apk
+          name: BlissLauncher
+          path: BlissLauncher.apk
