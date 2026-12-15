@@ -27,7 +27,7 @@ jobs:
 
       - name: Накладываю BlissLauncher
         run: |
-          unzip -o mug-overlay.zip -d kit
+          unzip -o mug-overlay*.zip -d kit
           python3 kit/apply.py amethyst kit/overlay
 
       - name: JDK 21
